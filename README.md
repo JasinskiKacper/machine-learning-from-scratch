@@ -1,68 +1,44 @@
-# 🤖 Machine Learning from Scratch
+# Machine Learning from Scratch
 
-Machine learning models implemented from scratch in Python using only `numpy` and `pandas`.  
-Built only for learning purposes to deeply understand the math and mechanics behind each algorithm.
+Classical machine learning algorithms implemented from scratch in Python using only NumPy and pandas. The goal is to understand the mathematics and mechanics behind each method.
 
-## 📚 Implemented Models
+## Algorithms
 
-### 1. Linear Regression
-- **Algorithms:** Closed form, Gradient descent, Stochastic gradient descent, Mini-batch gradient descent, Singular value decomposition (SVD), Ridge, Lasso, Polynomial regression
-- **Dataset:** World Happiness Report
-- **Notes:** Implemented multiple optimization methods (closed-form, GD variants). Observed that gradient descent is sensitive to learning rate, while SVD provides a stable and exact solution. Ridge and Lasso helped reduce overfitting on noisy data.
+| # | Algorithm | Variants | Dataset |
+|---|-----------|----------|---------|
+| 01 | [Linear Regression](01_linear_regression) | Closed form, SVD, GD, SGD, mini-batch GD, Ridge, Lasso, polynomial | World Happiness Report |
+| 02 | [Logistic Regression](02_logistic_regression) | GD, SGD, mini-batch GD | Iris |
+| 03 | [K-Nearest Neighbors](03_knearest_neighbors) | KNN classifier | World Happiness Report |
+| 04 | [Decision Tree](04_decision_tree) | CART (Gini impurity) | Iris |
+| 05 | [Naive Bayes](05_naive_bayes) | Multinomial, Gaussian | SMS Spam Collection, Iris |
+| 06 | [Perceptron](06_perceptron) | Rosenblatt | Iris |
+| 07 | [Support Vector Machine](07_support_vector_machine_svm) | Hard margin SGD, soft margin GD / SGD / mini-batch, RBF kernel | Iris |
+| 08 | [Principal Component Analysis](08_principal_component_analysis) | Eigendecomposition, SVD | Iris |
+| 09 | [K-Means](09_kmeans) | Lloyd's algorithm, K-Means++ | Iris |
 
-### 2. Logistic Regression
-- **Algorithms:** Gradient Descent, Stochastic gradent descent, Mini-Batch gradient descent
-- **Dataset:** Iris
-- **Notes:** Focused on understanding decision boundaries and gradient-based optimization. Stochastic and mini-batch versions significantly speed up training with slight noise in convergence.
+## Selected Findings
 
-### 3. K-Nearest Neighbors
-- **Algorithms:** KNN classifier
-- **Dataset:** World Happiness Report
-- **Notes:** Simple but effective lazy learning algorithm. Performance strongly depends on feature scaling and choice of k. No training phase makes it fast to implement but slow at prediction time.
+- **Linear regression:** gradient descent is sensitive to the learning rate, while SVD gives a stable, exact solution. Ridge and Lasso reduce overfitting on noisy data.
+- **Decision tree:** without depth control the tree overfits quickly. Numerical and categorical splits need separate handling.
+- **Naive Bayes:** the multinomial variant suits text classification, the Gaussian variant suits continuous features but depends on the variance assumption.
+- **SVM:** hard margin requires perfectly separable data. Soft margin adds regularization via C, and the RBF kernel enables non-linear boundaries at a higher computational cost.
+- **PCA:** eigendecomposition and SVD yield the same projection, with SVD being numerically more stable.
+- **K-Means:** Lloyd's algorithm depends on initialization and can reach local minima. K-Means++ improves stability.
 
-### 4. Decision Tree
-- **Algorithms:** CART (Gini impurity)
-- **Dataset:** Iris
-- **Notes:** Key challenge was implementing optimal splits using Gini impurity. Trees easily overfit without depth control. Categorical and numerical splitting required separate handling.
+## Repository Structure
 
-### 5. Naive Bayes
-- **Algorithms:** Multinomial naive bayes, Gaussian naive bayes
-- **Dataset:** SMS Spam Collection Dataset, Iris
-- **Notes:** Multinomial NB works well for text classification due to word frequency modeling. Gaussian NB assumes normal distribution, which performs well on continuous Iris features but is sensitive to variance assumptions.
+```
+machine_learning_from_scratch/
+├── 01_linear_regression/
+├── 02_logistic_regression/
+├── ...
+├── 09_kmeans/
+├── data/          datasets
+├── metrics/       evaluation metrics
+└── requirements.txt
+```
 
-### 6. Perceptron
-- **Algorithms:** Rosenblatt's Perceptron
-- **Dataset:** Iris
-- **Notes:** Demonstrates linear separability concept. Converges only if data is linearly separable. Very sensitive to feature scaling and learning rate.
-
-### 7. Support Vector Machine
-- **Algorithms:** Hard Margin SGD, Soft Margin GD/SGD/Mini-Batch, Kernel SVM (RBF)
-- **Dataset:** Iris
-- **Notes:** Hard margin works only for perfectly separable data, while soft margin introduces regularization (C parameter). Kernel SVM (RBF) allows non-linear decision boundaries but is computationally expensive.
-
-### 8. Principal Component Analysis
-- **Algorithms:** Eigenvectors, Singular value decomposition (SVD)
-- **Dataset:** Iris
-- **Notes:** Eigenvector and SVD approaches produce the same projection but SVD is numerically more stable. PCA effectively reduces dimensionality while preserving most variance.
-
-### 9. K-Means Clustering
-- **Algorithms:** Lloyd's Algorithm, K-Means++
-- **Dataset:** Iris
-- **Notes:** Lloyd’s algorithm is sensitive to initialization and may converge to local minima. K-Means++ improves stability by smarter centroid initialization.
-
----
-
-## 🛠️ Tech Stack
-
-- Python 3.x
-- NumPy 2.4.2
-- Pandas 3.0.1
-- Matplotlib 3.10.8
-- Seaborn 0.13.2
-
----
-
-## 🚀 Getting Started
+## Setup
 
 ```bash
 git clone https://github.com/JasinskiKacper/machine_learning_from_scratch.git
@@ -70,8 +46,8 @@ cd machine_learning_from_scratch
 pip install -r requirements.txt
 ```
 
----
+Requirements: Python 3, NumPy, pandas. Matplotlib and Seaborn are used for visualization only.
 
-## 📄 License
+## License
 
 MIT
